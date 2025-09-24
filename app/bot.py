@@ -2,6 +2,7 @@ import os
 import discord
 from discord.ext import commands
 from dotenv import load_dotenv
+import requests
 
 load_dotenv()
 TOKEN = os.getenv("DISCORD_TOKEN")
@@ -55,5 +56,12 @@ async def userinfo(ctx, member: discord.Member = None):
 async def avatar(ctx, member: discord.Member = None):
     member = member or ctx.author
     await ctx.send(member.display_avatar.url)
+
+@bot.command(name="consejo")
+async def mostrar_consejo(ctx):
+    response = requests.get("https://api.adviceslip.com/advice")
+    consejo = response.json()
+    await ctx.send("consejo: " + consejo["slip"]["advice"])
+
 
 bot.run(TOKEN)
