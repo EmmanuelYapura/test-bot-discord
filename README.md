@@ -7,7 +7,6 @@ este proyecto es un bot de discord basico para probar las funcionalidades de la 
 1. **clonar el repositorio**
     ```
     git clone https://github.com/EmmanuelYapura/test-bot-discord.git .
-    cd app
     ```
 
 2. **crear entorno virtual**
@@ -32,5 +31,5 @@ este proyecto es un bot de discord basico para probar las funcionalidades de la 
 
 5. **ejecutar el script**
     ```
-    python bot.py
+    python app/bot.py
     ```
